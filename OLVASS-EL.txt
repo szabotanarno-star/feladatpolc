@@ -1,0 +1,28 @@
+FELADATPOLC – üzembe helyezés
+
+1. GITHUB
+   Hozzon létre új, privát tárolót feladatpolc néven.
+   Add file > Upload files, majd húzza be a kicsomagolt mappa teljes tartalmát, az api mappával együtt.
+   Ellenőrzés: a tárolóban az app.js az api mappán belül van (api/app.js).
+   Ha a gyökérbe került: ceruza ikon, a fájlnév elé írja be: api/ , majd Commit changes.
+
+2. VERCEL
+   Add New > Project > feladatpolc > Import > Deploy. A beállításokon nem kell változtatni.
+
+3. ADATBÁZIS
+   A Forrásmérleghez már meglévő Upstash-adatbázis használható, újat ne hozzon létre.
+   Az adatbázis oldalán: Connect Project > feladatpolc, mindhárom környezet bejelölve.
+   A két oldal adatai nem keverednek.
+
+4. GAZDAJELSZÓ
+   feladatpolc projekt > Environment Variables:
+   név: ADMIN_JELSZO    érték: saját jelszó, legalább 8 karakter
+   Utána: Deployments > a legfelső sor három pontja > Redeploy.
+
+5. ELLENŐRZÉS
+   Nyissa meg: az oldal címe + /api/app
+   Helyes válasz: az adatbazis "működik", az adminjelszo "beállítva".
+
+6. A KOLLÉGÁK KÓDJA
+   Lépjen be az oldalra a gazdajelszóval. A Beállítások megnyílik, ott adja meg a kollégák kódját.
+   Később bármikor megváltoztathatja, újratelepítés nélkül.
