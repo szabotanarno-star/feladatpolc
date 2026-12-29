@@ -50,7 +50,7 @@ label,legend{font-weight:600;display:block;margin-bottom:5px;padding:0}
 #belepo form{display:grid;gap:14px;max-width:380px}
 #belepo .lat{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 0;font-weight:400;cursor:pointer;width:max-content;max-width:100%}
 #belepo .lat input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--sarga);flex:none}
-#belepo .utgomb{margin-top:22px;background:none;color:#fff;border-color:#7fa3a8;width:100%;max-width:380px}#belepo .utgomb:hover{background:#1f525b}
+#belepo .utgomb{margin-top:22px;background:none;color:#fff;border-color:#7fa3a8;width:100%;max-width:380px}#belepo .gdgomb{margin-top:12px}#belepo .utgomb:hover{background:#1f525b}
 #belepo .hiba:empty{display:none}
 #belepo .hiba{color:#ffc9c2}
 #belepo .polc{pointer-events:none}
@@ -68,6 +68,7 @@ label,legend{font-weight:600;display:block;margin-bottom:5px;padding:0}
         <p class="hiba" id="bhiba" role="alert"></p>
       </form>
       <button type="button" class="utgomb">Útmutató tanárok számára</button>
+      <button type="button" class="utgomb gdgomb">GDPR-tájékoztató</button>
     </div>
     <div class="polc" id="dpolc" aria-hidden="true"></div>
   </div>
@@ -114,6 +115,7 @@ label,legend{font-weight:600;display:block;margin-bottom:5px;padding:0}
     </div>
     <p class="hiba" id="lhiba" role="alert"></p>
     <div id="csoportok"></div>
+    <p style="border-top:2px solid var(--vonal);padding-block:18px 30px;margin:0"><button type="button" class="gdgomb">GDPR-tájékoztató</button></p>
   </main>
 </div>
 
@@ -154,7 +156,7 @@ fieldset{border:0;padding:0;margin:0}
     </div>
     <div class="ket">
       <div><label for="korszak">Korszak</label><select id="korszak"></select></div>
-      <div><label for="szerzo">Az Ön neve</label><input id="szerzo" maxlength="60" autocomplete="name"></div>
+      <div><label for="szerzo">Név vagy becenév</label><input id="szerzo" maxlength="60" autocomplete="nickname"></div>
     </div>
     <fieldset><legend>Évfolyam</legend><div class="val" id="evfv"></div></fieldset>
     <div><label for="cimkek">Címkék (nem kötelező)</label><input id="cimkek" maxlength="300" autocomplete="off" placeholder="Például: forráselemzés, reformkor, páros munka">
@@ -195,22 +197,29 @@ fieldset{border:0;padding:0;margin:0}
 #nhely div{margin:auto;padding:30px;text-align:center;max-width:36em;font-size:19px}
 #uzenet{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:4px;font-weight:600;z-index:9;width:max-content;max-width:calc(100% - 32px)}
 dialog{border:0;border-radius:6px;padding:26px;max-width:min(460px,calc(100% - 32px));color:var(--ink)}
-#utmutato{max-width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;overflow:auto}
-#utmutato h2{background:var(--fal);color:#fff;font-size:28px;padding:24px 30px}
-#utmutato .sz{padding:24px 30px 28px;font-size:18px;line-height:1.6}
-#utmutato .sz p{margin:0 0 16px;overflow-wrap:break-word}
-#utmutato .koszonet{border-top:2px solid var(--vonal);padding-top:16px;color:var(--halk);font-size:16px}
-@media(max-width:600px){#utmutato h2,#utmutato .sz{padding-inline:20px}}
+.ablak{max-width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;overflow:auto}
+.ablak h2{background:var(--fal);color:#fff;font-size:28px;padding:24px 30px}
+.ablak .sz{padding:24px 30px 28px;font-size:18px;line-height:1.6}
+.ablak .sz p{margin:0 0 16px;overflow-wrap:break-word}
+.ablak .koszonet{border-top:2px solid var(--vonal);padding-top:16px;color:var(--halk);font-size:16px}
+@media(max-width:600px){.ablak h2,.ablak .sz{padding-inline:20px}}
 dialog::backdrop{background:#0b2429b0}dialog p{margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}
 </style>
 <div id="nezo" hidden><header><h1 id="ncim"></h1><button id="teljes">Teljes képernyő</button><button id="nbezar">Bezárás</button></header><div id="nhely"></div></div>
 <dialog id="kerdes"><p id="kszov"></p><div class="also"><button id="kigen" class="torlo"></button><button id="knem">Mégsem</button></div></dialog>
-<dialog id="utmutato" aria-labelledby="utcim"><h2 id="utcim" tabindex="-1" autofocus style="outline:0">Útmutató tanárok számára</h2><div class="sz">
+<dialog id="utmutato" class="ablak" aria-labelledby="utcim"><h2 id="utcim" tabindex="-1" autofocus style="outline:0">Útmutató tanárok számára</h2><div class="sz">
 <p>Ezen az oldalon történelmi témájú „nyomozós-logikai” feladatokat gyűjtöttünk össze, amelyek egy-egy furcsa, veszélyes vagy szokatlan helyzetből indulnak ki, és történelmi információk kikeresésével, egymáshoz illesztésével vezetik el a játékosokat a rejtélyes feladványok megfejtéséhez. Feladatainkra a problémaközpontú megközelítés és a csapatmunka jellemző, a források és információk feldolgozását pedig a valódi nyomozások menetéről mintáztuk.</p>
 <p>Ezekkel a játékos feladatokkal olyan szemléletmódot ajánlunk, amely a diákok bevonódására, valamint autonóm, együttműködésen és együttgondolkodáson alapuló motivációjára épít. Fontosnak tartjuk azt is, hogy fejlődjön önismeretük, a tanulás és a tudás iránti elköteleződésük, valamint az a képességük, hogy kötődjenek kisebb és tágabb közösségeikhez.</p>
 <p>Feladatainkat nem receptnek és nem óravezetési keretrendszernek szánjuk. A tapasztalatok szerint évente két-három alkalommal érdemes elővenni őket: szünet előtti utolsó órán, helyettesítéskor, „talált” tanórákon, vagy amikor valamiért hiányzik a fél osztály.</p>
 <p class="koszonet">Köszönjük diáksegítőinknek, Dupcsik-Repárszky Borinak, Ilauszky Emilnek, Ilauszky Irmának és Borenszki-Gutási Évának az illusztrációkat.</p>
-<button type="button" id="utzar" class="fo">Bezárás</button></div></dialog>
+<button type="button" class="fo zar">Bezárás</button></div></dialog>
+<dialog id="gdpr" class="ablak" aria-labelledby="gdcim"><h2 id="gdcim" tabindex="-1" autofocus style="outline:0">GDPR-tájékoztató</h2><div class="sz">
+<p>Az oldalt Szabó Márta (<a href="mailto:szabotanarno@gmail.com">szabotanarno@gmail.com</a>) működteti azért, hogy a történelemtanárok megoszthassák egymással online feladataikat. A feltöltött feladatot, a címkéket és a feltöltő megadott nevét tároljuk. A feladatok listáját, a címkéket és a neveket a kóddal belépő kollégák láthatják. Magát a feladatot a diákoknak szánt linkkel bárki megnyithatja.</p>
+<p>Névként becenév vagy monogram is megadható, a megadott nevet nem ellenőrizzük. Az adatkezelés alapja a hozzájárulás, amely bármikor visszavonható. A feladatot és a nevet kérésre töröljük, a feltöltő kolléga abból a böngészőből, amelyben feltöltötte, maga is törölheti, egyébként az oldal működéséig őrizzük meg.</p>
+<p>Az oldalt a Vercel, az adatbázist az Upstash működteti. Ezek technikai adatokat, például IP-címet is naplózhatnak, akár az EU-n kívül.</p>
+<p>Kérheti adatai másolatát, helyesbítését vagy törlését a fenti címen, panasszal pedig a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (<a href="https://naih.hu" target="_blank" rel="noopener">naih.hu</a>) fordulhat.</p>
+<p>Kérjük, ne töltsön fel diákok nevét, fényképét vagy dolgozatát tartalmazó anyagot.</p>
+<button type="button" class="fo zar">Bezárás</button></div></dialog>
 <div id="uzenet" role="status" hidden></div>
 
 <script>
@@ -276,8 +285,8 @@ async function frissit(){$('lhiba').textContent='';try{const v=await api('lista'
 function kijelentkezik(s=''){kod='';tar.del('fp-kod');feladatok=[];szurC=[];$('kod').value='';$('kod').type='password';$('lathato').checked=false;$('bhiba').textContent=s;mutat('belepo')}
 $('bform').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('bform').querySelector('button');b.disabled=true;$('bhiba').textContent='';kod=$('kod').value.trim();
   try{const v=await api('belep');tar.set('fp-kod',kod);szerep=v.szerep;mutat('lista');await frissit();if(szerep==='admin'){const k=await api('kod');if(!k.kodnev)beallit()}}catch(x){kod='';$('bhiba').textContent=x.message}b.disabled=false};
-for(const b of document.querySelectorAll('.utgomb'))b.onclick=()=>{$('utmutato').showModal();$('utmutato').scrollTop=0};
-$('utzar').onclick=()=>$('utmutato').close();$('utmutato').onclick=e=>{if(e.target===$('utmutato'))$('utmutato').close()};
+const ablak=(g,d)=>{for(const b of document.querySelectorAll(g))b.onclick=()=>{d.showModal();d.scrollTop=0};d.querySelector('.zar').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}};
+ablak('.utgomb:not(.gdgomb)',$('utmutato'));ablak('.gdgomb',$('gdpr'));
 $('lathato').onchange=()=>{$('kod').type=$('lathato').checked?'text':'password';$('kod').focus()};
 $('kilep').onclick=()=>kijelentkezik();
 $('keres').oninput=$('evf').onchange=rajz;
@@ -342,8 +351,8 @@ $('proba').onclick=()=>{const s=htmlKi();if(!s.trim()){$('uhiba').textContent='E
   if(t.tipus==='link'){$('tlink').checked=true;$('url').value=t.url;tipusValt();$('uhiba').textContent='Ez egy webcím, ezért átkerült a Link mezőbe.';return}
   nezoNyit({cim:$('cim').value||'Kipróbálás',...t,html:s},()=>{$('nezo').hidden=true;$('nhely').replaceChildren()})};
 $('uform').onsubmit=async e=>{e.preventDefault();const h=$('uhiba');h.textContent='';
-  const ck=cimkeKi();if(ck.length>8){h.textContent='Legfeljebb nyolc címkét adhat meg.';return}const hosszu=ck.find(c=>c.length>30);if(hosszu){h.textContent='Ez a címke 30 karakternél hosszabb: '+hosszu;return}
-  const f={id:szerk?.id,cimkek:ck,cim:$('cim').value,leiras:$('leiras').value,szerzo:$('szerzo').value,korszak:$('korszak').value,evf:[...$('evfv').querySelectorAll('input:checked')].map(i=>+i.value)};let html;
+  if(!$('szerzo').value.trim()){h.textContent='Adjon meg egy nevet vagy becenevet.';$('szerzo').focus();return}const ck=cimkeKi();if(ck.length>8){h.textContent='Legfeljebb nyolc címkét adhat meg.';return}const hosszu=ck.find(c=>c.length>30);if(hosszu){h.textContent='Ez a címke 30 karakternél hosszabb: '+hosszu;return}
+  const f={id:szerk?.id,cimkek:ck,cim:$('cim').value,leiras:$('leiras').value,szerzo:$('szerzo').value.trim(),korszak:$('korszak').value,evf:[...$('evfv').querySelectorAll('input:checked')].map(i=>+i.value)};let html;
   if($('thtml').checked){html=htmlKi();Object.assign(f,html.trim()?felismer(html):{tipus:'html'});if(f.tipus!=='html')html=undefined}
   else{f.tipus='link';f.url=$('url').value.trim();if(f.url&&!/^[a-z][a-z0-9+.-]*:/i.test(f.url))f.url='https://'+f.url;
     if(/^</.test($('url').value.trim())){h.textContent='Ez HTML-kódnak látszik. Válassza fent a HTML-kód lehetőséget, és oda illessze be.';return}}
